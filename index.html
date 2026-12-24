@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Para Flor 🌹 — Un detalle hecho con el corazón</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tone.js para la melodía romántica suave (sin archivos externos) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <!-- Fuentes elegantes: Cormorant Garamond (editorial romántica) e Inter (limpia y moderna) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            velvet: {
+              950: '#0b0408',
+              900: '#16070f',
+              800: '#260c19',
+              700: '#3d1428',
+            },
+            rosegold: {
+              200: '#fce7eb',
+              300: '#f5c2cd',
+              400: '#e895a8',
+              500: '#d46a84',
+              600: '#a8425c',
+            },
+            champagne: {
+              200: '#f9ebd2',
+              300: '#f0d3a2',
+              400: '#dfba78',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Animaciones y efectos de profundidad cinematográfica */
+    body {
+      background-color: #0b0408;
+      color: #fff7f8;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Fondo degradado radial de noche estrellada */
+    .bg-romantic-night {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(112, 29, 63, 0.42) 0%, transparent 55%),
+        radial-gradient(circle at 85% 40%, rgba(212, 106, 132, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 15% 80%, rgba(223, 186, 120, 0.1) 0%, transparent 50%),
+        linear-gradient(180deg, #16070f 0%, #0d0409 50%, #090206 100%);
+    }
+
+    /* Animación de sello de cera */
+    @keyframes pulseGlow {
+      0%, 100% {
+        box-shadow: 0 0 25px rgba(223, 186, 120, 0.35), 0 0 60px rgba(212, 106, 132, 0.25);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 40px rgba(223, 186, 120, 0.65), 0 0 85px rgba(212, 106, 132, 0.45);
+        transform: scale(1.04);
+      }
+    }
+
+    .wax-seal {
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .float-slow {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    /* Animación de florecimiento de la Rosa SVG */
+    .rose-petal {
+      transform-origin: center;
+      opacity: 0;
+      transform: scale(0.4) rotate(-18deg);
+      transition: transform 1.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.4s ease;
+    }
+
+    .rose-bloomed .rose-petal {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+
+    .rose-bloomed .rose-petal-delay-1 { transition-delay: 0.15s; }
+    .rose-bloomed .rose-petal-delay-2 { transition-delay: 0.35s; }
+    .rose-bloomed .rose-petal-delay-3 { transition-delay: 0.55s; }
+    .rose-bloomed .rose-petal-delay-4 { transition-delay: 0.75s; }
+
+    /* Aparición suave al hacer scroll */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Efecto cristalino de lujo */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(46, 17, 32, 0.68) 0%, rgba(22, 7, 15, 0.82) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(240, 211, 162, 0.18);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    /* Efecto de brillo dorado en el texto */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #fce7eb 0%, #f0d3a2 50%, #e895a8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Tarjeta interactiva con brillo */
+    .memory-card {
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .memory-card:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+
+<body class="bg-romantic-night font-sans antialiased selection:bg-rosegold-500/40 selection:text-white">
+
+  <!-- Canvas interactivo de luciérnagas doradas, estrellas y pétalos flotantes -->
+  <canvas id="ambientCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Botón flotante de música (aparece después de abrir el sobre) -->
+  <button
+    id="musicToggleBtn"
+    type="button"
+    aria-label="Activar o pausar música"
+    class="fixed top-4 right-4 z-40 hidden items-center gap-2 px-3.5 py-2 rounded-full glass-card text-xs font-medium text-champagne-200 hover:border-champagne-300/50 transition-all active:scale-95"
+  >
+    <span id="musicIcon" class="text-sm">🎶</span>
+    <span id="musicLabel">Melodía</span>
+  </button>
+
+  <!-- Toast de notificación (reemplaza cualquier alert) -->
+  <div
+    id="toastBox"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full glass-card border-champagne-300/40 text-champagne-200 text-sm font-medium shadow-2xl opacity-0 pointer-events-none transition-all duration-300 text-center w-max max-w-[90vw]"
+  >
+    Mensaje copiado ✨
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- PANTALLA 1: EL SOBRE CON SELLO DE CERA                    -->
+  <!-- ========================================================= -->
+  <section
+    id="introScreen"
+    class="fixed inset-0 z-30 flex flex-col items-center justify-center px-6 text-center bg-romantic-night transition-all duration-1000"
+  >
+    <div class="max-w-sm w-full flex flex-col items-center">
+      <!-- Etiqueta superior -->
+      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-champagne-300/25 bg-velvet-800/50 text-[11px] uppercase tracking-[0.22em] text-champagne-300 mb-8">
+        <span>✨</span> 24 de Diciembre <span>✨</span>
+      </span>
+
+      <!-- Sobre estilizado en SVG + Sello interactivo -->
+      <div class="relative w-64 h-44 mb-9 float-slow flex items-center justify-center">
+        <!-- Cuerpo del sobre -->
+        <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-velvet-700 via-velvet-800 to-velvet-900 border border-champagne-300/30 shadow-[0_25px_60px_rgba(0,0,0,0.65)] overflow-hidden">
+          <!-- Solapa superior del sobre -->
+          <svg viewBox="0 0 256 176" class="w-full h-full" preserveAspectRatio="none">
+            <path d="M0,0 L128,96 L256,0" fill="rgba(240, 211, 162, 0.08)" stroke="rgba(240, 211, 162, 0.28)" stroke-width="1.2" />
+            <path d="M0,176 L102,88 M256,176 L154,88" stroke="rgba(240, 211, 162, 0.14)" stroke-width="1" />
+          </svg>
+        </div>
+
+        <!-- Botón Sello de Cera -->
+        <button
+          id="openEnvelopeBtn"
+          type="button"
+          class="wax-seal relative z-10 w-20 h-20 rounded-full bg-gradient-to-br from-rosegold-400 via-rosegold-600 to-velvet-700 border-2 border-champagne-300/70 flex flex-col items-center justify-center cursor-pointer focus:outline-none group"
+        >
+          <span class="font-serif text-3xl italic font-semibold text-champagne-200 leading-none group-hover:scale-110 transition-transform">F</span>
+          <span class="text-[9px] uppercase tracking-widest text-rosegold-200/90 mt-0.5">Abrir</span>
+        </button>
+      </div>
+
+      <!-- Texto de invitación -->
+      <h1 class="font-serif text-4xl sm:text-5xl font-medium text-gold-gradient mb-3 tracking-wide">
+        Para ti, Flor
+      </h1>
+      <p class="text-sm sm:text-base text-rosegold-200/75 font-light leading-relaxed mb-8 max-w-xs">
+        Te dije que soy de esos románticos que ya casi no hay… y que sí pongo atención a cada palabra tuya.
+      </p>
+
+      <!-- Botón alternativo de texto -->
+      <button
+        id="openTextBtn"
+        type="button"
+        class="px-7 py-3.5 rounded-full bg-gradient-to-r from-rosegold-600 via-rosegold-500 to-rosegold-600 text-white text-sm font-medium tracking-wide shadow-[0_10px_30px_rgba(212,106,132,0.4)] border border-white/20 hover:brightness-110 active:scale-95 transition-all"
+      >
+        Toca el sello para abrir tu carta 🌹
+      </button>
+
+      <p class="mt-5 text-[11px] text-champagne-300/50 tracking-wider">
+        (Sube un poquito el volumen para la música 🎶)
+      </p>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- CONTENIDO PRINCIPAL DE LA CARTA                           -->
+  <!-- ========================================================= -->
+  <main id="mainContent" class="relative z-10 max-w-xl mx-auto px-5 pt-14 pb-24 hidden opacity-0 transition-opacity duration-1000">
+
+    <!-- HERO: Rosa que florece + Dedicatoria -->
+    <header class="text-center mb-14 flex flex-col items-center">
+      <!-- Rosa SVG animada hecha a medida -->
+      <div id="bloomingRose" class="w-28 h-28 mb-5 relative flex items-center justify-center">
+        <div class="absolute inset-0 rounded-full bg-rosegold-500/20 blur-2xl"></div>
+        <svg viewBox="0 0 120 120" class="w-24 h-24 relative z-10 drop-shadow-[0_0_16px_rgba(232,149,168,0.45)]">
+          <!-- Tallo y hojas -->
+          <path d="M60 72 C60 88, 58 102, 60 114" stroke="#6c9a76" stroke-width="2.5" stroke-linecap="round" fill="none" />
+          <path d="M60 92 C48 88, 42 80, 44 74 C52 75, 58 82, 60 92 Z" fill="#527d5c" opacity="0.9" />
+          <path d="M60 97 C72 92, 78 85, 76 79 C68 80, 62 87, 60 97 Z" fill="#6c9a76" opacity="0.9" />
+
+          <!-- Pétalos exteriores -->
+          <g class="rose-petal rose-petal-delay-4">
+            <path d="M60 72 C36 70, 26 48, 40 34 C48 26, 56 34, 60 44 C64 34, 72 26, 80 34 C94 48, 84 70, 60 72 Z" fill="#8f2d47" />
+          </g>
+          <!-- Pétalos medios -->
+          <g class="rose-petal rose-petal-delay-3">
+            <path d="M60 70 C40 66, 36 44, 50 34 C56 30, 64 30, 70 34 C84 44, 80 66, 60 70 Z" fill="#be4665" />
+          </g>
+          <!-- Pétalos internos -->
+          <g class="rose-petal rose-petal-delay-2">
+            <path d="M60 66 C46 62, 46 44, 55 38 C60 35, 65 38, 68 42 C74 50, 72 62, 60 66 Z" fill="#e2718d" />
+          </g>
+          <!-- Centro en espiral dorado-rosa -->
+          <g class="rose-petal rose-petal-delay-1">
+            <path d="M60 59 C53 56, 53 47, 59 44 C64 42, 68 47, 65 52 C63 55, 58 55, 58 51 C58 49, 61 48, 62 50" fill="none" stroke="#fce7eb" stroke-width="2" stroke-linecap="round" />
+          </g>
+        </svg>
+      </div>
+
+      <p class="text-[11px] uppercase tracking-[0.26em] text-champagne-300/90 mb-3">
+        Escrito especialmente para ti
+      </p>
+
+      <h2 class="font-serif text-4xl sm:text-5xl font-medium leading-tight text-white mb-4">
+        Para la mujer que <span class="italic text-gold-gradient">sabe querer bonito</span>
+      </h2>
+
+      <div class="w-16 h-[1px] bg-gradient-to-r from-transparent via-champagne-300/60 to-transparent mb-4"></div>
+
+      <p class="text-sm text-rosegold-200/75 max-w-sm leading-relaxed font-light">
+        Mientras llegan las flores de verdad en persona, quería regalarte un pedacito de tiempo y atención hecho solo para ti.
+      </p>
+    </header>
+
+    <!-- SECCIÓN 1: LA CARTA PRINCIPAL -->
+    <article class="reveal-section glass-card rounded-3xl p-7 sm:p-9 mb-8 relative overflow-hidden">
+      <!-- Decoración sutil de esquina -->
+      <div class="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-rosegold-500/10 blur-2xl pointer-events-none"></div>
+
+      <div class="flex items-center gap-3 mb-6">
+        <span class="w-9 h-9 rounded-full bg-rosegold-500/15 border border-rosegold-400/30 flex items-center justify-center text-base">💌</span>
+        <div>
+          <h3 class="font-serif text-2xl sm:text-3xl text-champagne-200 leading-none">Hola, Flor</h3>
+          <p class="text-[11px] text-rosegold-300/70 tracking-wider uppercase mt-1">Mi primera carta para ti</p>
+        </div>
+      </div>
+
+      <div class="space-y-4 text-[15px] sm:text-base leading-[1.85] text-rosegold-200/90 font-light">
+        <p>
+          Desde que empezamos a platicar me llamaste muchísimo la atención, no solo porque estás bien bonita —que eso salta a la vista—, sino por la forma tan real y sin filtros que tienes de expresarte.
+        </p>
+        <p>
+          Ayer me quedé pensando en todo lo que me contaste: que amas <span class="text-champagne-200 font-normal">las flores, las cartas, los chocolates, la atención y el compromiso</span>. Y me encantó que me dijeras con toda honestidad que eres intensa, chiple y berrinchuda… pero que también sabes querer bien bonito.
+        </p>
+        <p>
+          Quiero que sepas algo: <span class="text-rosegold-300 font-normal italic">eso no me asusta ni tantito, al contrario, me encanta.</span> Porque yo no busco algo tibio ni a medias. A mí también me gusta consentir, estar presente, ser detallista de verdad y fijarme en esas cosas chiquitas que casi nadie nota, pero que hacen toda la diferencia.
+        </p>
+        <p>
+          Y aunque todavía nos falta nuestra primera cita oficial, quería empezar desde hoy a demostrarte con hechos —no solo con palabras— que conmigo sí te vas a sentir escuchada, cuidada y especial.
+        </p>
+      </div>
+
+      <div class="mt-7 pt-5 border-t border-champagne-300/15 flex items-center justify-between text-xs text-champagne-300/80">
+        <span class="italic font-serif text-base text-champagne-200">“Lo bonito se demuestra, no solo se promete.”</span>
+        <span>🎸✨</span>
+      </div>
+    </article>
+
+    <!-- SECCIÓN 2: LA LIBRETA DE DAVID (Tarjetas interactivas) -->
+    <section class="reveal-section mb-8">
+      <div class="text-center mb-6">
+        <span class="text-[11px] uppercase tracking-[0.22em] text-champagne-300/80">Toca cada tarjeta</span>
+        <h3 class="font-serif text-3xl text-white mt-1">Lo que ya guardé en mi libreta 📝</h3>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <!-- Tarjeta 1 -->
+        <button type="button" class="memory-card glass-card rounded-2xl p-5 text-left hover:border-rosegold-400/50 focus:outline-none group" data-note="note1">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-2xl">💐</span>
+            <span class="text-[10px] uppercase tracking-widest text-champagne-300/60 group-hover:text-champagne-300">Toca para leer</span>
+          </div>
+          <h4 class="font-serif text-xl text-champagne-200 mb-1">Tus detalles favoritos</h4>
+          <p class="note-preview text-xs text-rosegold-200/65">Flores, cartas y chocolates…</p>
+          <p class="note-full hidden text-xs text-rosegold-200/95 leading-relaxed mt-2 pt-2 border-t border-champagne-300/15">
+            No por lo material, sino porque te enamora saber que alguien pensó en ti y se tomó el tiempo de hacerte sonreír.
+          </p>
+        </button>
+
+        <!-- Tarjeta 2 -->
+        <button type="button" class="memory-card glass-card rounded-2xl p-5 text-left hover:border-rosegold-400/50 focus:outline-none group" data-note="note2">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-2xl">🎸</span>
+            <span class="text-[10px] uppercase tracking-widest text-champagne-300/60 group-hover:text-champagne-300">Toca para leer</span>
+          </div>
+          <h4 class="font-serif text-xl text-champagne-200 mb-1">Una canción pendiente</h4>
+          <p class="note-preview text-xs text-rosegold-200/65">“¡Qué bonito cantas!”</p>
+          <p class="note-full hidden text-xs text-rosegold-200/95 leading-relaxed mt-2 pt-2 border-t border-champagne-300/15">
+            Cuando me dijiste eso me sacaste una sonrisota. Prometo cantarte con la guitarra en persona la canción que tú elijas.
+          </p>
+        </button>
+
+        <!-- Tarjeta 3 -->
+        <button type="button" class="memory-card glass-card rounded-2xl p-5 text-left hover:border-rosegold-400/50 focus:outline-none group" data-note="note3">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-2xl">🦋</span>
+            <span class="text-[10px] uppercase tracking-widest text-champagne-300/60 group-hover:text-champagne-300">Toca para leer</span>
+          </div>
+          <h4 class="font-serif text-xl text-champagne-200 mb-1">Tu forma de querer</h4>
+          <p class="note-preview text-xs text-rosegold-200/65">Intensa, chiple y real…</p>
+          <p class="note-full hidden text-xs text-rosegold-200/95 leading-relaxed mt-2 pt-2 border-t border-champagne-300/15">
+            Prometo aguantar tus berrinches con abrazos, darte toda la atención que mereces y nunca dejarte dudar de mis intenciones.
+          </p>
+        </button>
+
+        <!-- Tarjeta 4 -->
+        <button type="button" class="memory-card glass-card rounded-2xl p-5 text-left hover:border-rosegold-400/50 focus:outline-none group" data-note="note4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-2xl">✨</span>
+            <span class="text-[10px] uppercase tracking-widest text-champagne-300/60 group-hover:text-champagne-300">Toca para leer</span>
+          </div>
+          <h4 class="font-serif text-xl text-champagne-200 mb-1">Tu lado más bonito</h4>
+          <p class="note-preview text-xs text-rosegold-200/65">El amor por tus niñas…</p>
+          <p class="note-full hidden text-xs text-rosegold-200/95 leading-relaxed mt-2 pt-2 border-t border-champagne-300/15">
+            Admiro mucho cómo cuidas a tus niñas y el cariño que le tienes a tu familia. Eso habla de lo enorme que es tu corazón.
+          </p>
+        </button>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: INTERACTIVO DEL CAFÉ Y LAS FLORES -> PASE VIP PARA SU CITA -->
+    <section class="reveal-section glass-card rounded-3xl p-7 sm:p-8 mb-8">
+      <div class="text-center mb-6">
+        <span class="inline-block px-3 py-1 rounded-full bg-champagne-300/10 border border-champagne-300/25 text-[11px] uppercase tracking-widest text-champagne-300 mb-2">
+          Empezando con el pie derecho
+        </span>
+        <h3 class="font-serif text-3xl text-white">Prepara nuestra primera cita ☕🌹</h3>
+        <p class="text-xs sm:text-sm text-rosegold-200/75 mt-2 leading-relaxed">
+          Dijiste que te enamora que se fijen hasta en cuántas de azúcar le pones al café. Ayúdame a llenar los primeros dos datos oficiales de mi libreta:
+        </p>
+      </div>
+
+      <!-- Paso 1: Café -->
+      <div class="mb-6">
+        <p class="text-xs uppercase tracking-widest text-champagne-300 mb-3 font-medium">1. ¿Cómo tomas tu café?</p>
+        <div class="grid grid-cols-2 gap-2.5" id="coffeeOptions">
+          <button type="button" data-value="sin azúcar" class="choice-btn coffee-btn px-3 py-3 rounded-xl bg-white/[0.04] border border-champagne-300/20 text-xs sm:text-sm text-rosegold-200 hover:border-rosegold-400/60 transition-all">
+            ☕ Sin azúcar
+          </button>
+          <button type="button" data-value="con 1 cucharada de azúcar" class="choice-btn coffee-btn px-3 py-3 rounded-xl bg-white/[0.04] border border-champagne-300/20 text-xs sm:text-sm text-rosegold-200 hover:border-rosegold-400/60 transition-all">
+            ☕ 1 cucharada
+          </button>
+          <button type="button" data-value="con 2 cucharadas de azúcar" class="choice-btn coffee-btn px-3 py-3 rounded-xl bg-white/[0.04] border border-champagne-300/20 text-xs sm:text-sm text-rosegold-200 hover:border-rosegold-400/60 transition-all">
+            ☕ 2 cucharadas
+          </button>
+          <button type="button" data-value="bien dulce y cremosito" class="choice-btn coffee-btn px-3 py-3 rounded-xl bg-white/[0.04] border border-champagne-300/20 text-xs sm:text-sm text-rosegold-200 hover:border-rosegold-400/60 transition-all">
+            ✨ Bien dulce
+          </button>
+        </div>
+      </div>
+
+      <!-- Paso 2: Flores -->
+      <div class="mb-6">
+        <p class="text-xs uppercase tracking-widest text-champagne-300 mb-3 font-medium">2. ¿Qué flores te hacen suspirar más?</p>
+        <div class="grid grid-cols-2 gap-2.5" id="flowerOptions">
+          <button type="button" data-value="rosas rojas" class="choice-btn flower-btn px-3 py-3 rounded-xl bg-white/[0.04] border border-champagne-300/20 text-xs sm:text-sm text-rosegold-200 hover:border-rosegold-400/60 transition-all">
+            🌹 Rosas rojas
+          </button>
+          <button type="button" data-value="girasoles" class="choice-btn flower-btn px-3 py-3 rounded-xl bg-white/[0.04] border border-champagne-300/20 text-xs sm:text-sm text-rosegold-200 hover:border-rosegold-400/60 transition-all">
+            🌻 Girasoles
+          </button>
+          <button type="button" data-value="tulipanes" class="choice-btn flower-btn px-3 py-3 rounded-xl bg-white/[0.04] border border-champagne-300/20 text-xs sm:text-sm text-rosegold-200 hover:border-rosegold-400/60 transition-all">
+            🌷 Tulipanes
+          </button>
+          <button type="button" data-value="flores rosas / sorpresa" class="choice-btn flower-btn px-3 py-3 rounded-xl bg-white/[0.04] border border-champagne-300/20 text-xs sm:text-sm text-rosegold-200 hover:border-rosegold-400/60 transition-all">
+            💐 Sorpréndeme
+          </button>
+        </div>
+      </div>
+
+      <!-- Boleto Dorado de Primera Cita (se actualiza dinámicamente) -->
+      <div id="dateTicket" class="hidden rounded-2xl p-5 bg-gradient-to-br from-champagne-300/15 via-rosegold-500/15 to-velvet-800/80 border border-champagne-300/45 shadow-lg transition-all duration-500">
+        <div class="flex items-center justify-between border-b border-champagne-300/25 pb-3 mb-3">
+          <div>
+            <p class="text-[10px] uppercase tracking-[0.25em] text-champagne-300">Pase Oficial • Invitada Especial</p>
+            <h4 class="font-serif text-2xl text-white">Nuestra Primera Cita</h4>
+          </div>
+          <span class="text-2xl">🎟️</span>
+        </div>
+
+        <div class="space-y-1.5 text-xs sm:text-sm text-rosegold-200/90 mb-5">
+          <p><span class="text-champagne-300">Para:</span> Flor ✨</p>
+          <p><span class="text-champagne-300">Café anotado:</span> <strong id="ticketCoffee" class="text-white font-medium">—</strong></p>
+          <p><span class="text-champagne-300">Flores anotadas:</span> <strong id="ticketFlower" class="text-white font-medium">—</strong></p>
+          <p><span class="text-champagne-300">Incluye:</span> Toda mi atención, buena plática y cero prisas.</p>
+        </div>
+
+        <!-- Botón para mandar sus respuestas directo a WhatsApp -->
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <a
+            id="whatsappReplyBtn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-rosegold-600 to-rosegold-500 text-white text-xs sm:text-sm font-medium shadow-lg hover:brightness-110 active:scale-95 transition-all"
+          >
+            <span>💌</span> Enviarle mis respuestas a David
+          </a>
+          <button
+            id="copyReplyBtn"
+            type="button"
+            class="px-4 py-3 rounded-xl bg-white/[0.06] border border-champagne-300/25 text-champagne-200 text-xs font-medium hover:bg-white/10 active:scale-95 transition-all"
+          >
+            Copiar
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: LLUVIA DE FLORES VIRTUALES -->
+    <section class="reveal-section glass-card rounded-3xl p-7 text-center mb-10">
+      <h3 class="font-serif text-3xl text-champagne-200 mb-2">Un ramo adelantado 🌹</h3>
+      <p class="text-xs sm:text-sm text-rosegold-200/75 leading-relaxed max-w-sm mx-auto mb-6">
+        Porque ninguna mujer tan bonita debería pasar un día sin flores. Toca el botón cuantas veces quieras…
+      </p>
+
+      <button
+        id="bloomBurstBtn"
+        type="button"
+        class="px-8 py-3.5 rounded-full bg-gradient-to-r from-rosegold-600 via-rosegold-500 to-champagne-400 text-velvet-950 font-semibold text-sm tracking-wide shadow-[0_10px_30px_rgba(232,149,168,0.35)] hover:brightness-110 active:scale-95 transition-all"
+      >
+        Recibir mis flores 💐✨
+      </button>
+
+      <p id="flowerCounterMsg" class="mt-4 text-xs text-champagne-300/90 min-h-[1.25rem] transition-all"></p>
+    </section>
+
+    <!-- CIERRE NAVIDEÑO Y FIRMA -->
+    <footer class="reveal-section text-center pt-6 border-t border-champagne-300/15">
+      <div class="inline-flex items-center gap-2 text-champagne-300 text-sm mb-3">
+        <span>🎄</span>
+        <span class="font-serif italic text-lg">Feliz Nochebuena y Feliz Navidad</span>
+        <span>✨</span>
+      </div>
+
+      <p class="text-xs sm:text-sm text-rosegold-200/75 leading-relaxed max-w-md mx-auto mb-7 font-light">
+        Deseo de corazón que hoy pases una noche llena de risas, abrazos y paz junto a tus niñas y tu familia. Disfrútalas muchísimo hoy… que ya pronto me tocará a mí consentirte en persona.
+      </p>
+
+      <div class="space-y-1">
+        <p class="text-[11px] uppercase tracking-[0.25em] text-champagne-300/60">Con mucho cariño y atención,</p>
+        <p class="font-serif text-4xl italic text-gold-gradient">David</p>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. CANVAS AMBIENTAL: ESTRELLAS, LUCIÉRNAGAS DORADAS Y PÉTALOS SUAVES
+    // =========================================================================
+    const canvas = document.getElementById('ambientCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let width = 0;
+    let height = 0;
+    const particles = [];
+    const burstParticles = [];
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function createAmbientParticles() {
+      particles.length = 0;
+      const count = Math.min(Math.floor(width / 16), 55);
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 2.1 + 0.6,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: -(Math.random() * 0.35 + 0.1),
+          alpha: Math.random() * 0.6 + 0.2,
+          pulse: Math.random() * Math.PI * 2,
+          isGold: Math.random() > 0.45
+        });
+      }
+    }
+
+    // Explosión romántica de pétalos y destellos al pulsar botones o abrir el sobre
+    function triggerFlowerBurst(originX = width / 2, originY = height / 2, count = 26) {
+      const emojis = ['🌹', '🌸', '✨', '🌷', '💐', '🤍'];
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+        const speed = Math.random() * 4.5 + 1.8;
+        burstParticles.push({
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2.2,
+          gravity: 0.065,
+          alpha: 1,
+          size: Math.random() * 14 + 14,
+          rotation: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.08,
+          symbol: emojis[Math.floor(Math.random() * emojis.length)]
+        });
+      }
+    }
+
+    function animateCanvas() {
+      ctx.clearRect(0, 0, width, height);
+
+      // Dibujar luciérnagas y destellos de fondo
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.pulse += 0.02;
+
+        if (p.y < -10) {
+          p.y = height + 10;
+          p.x = Math.random() * width;
+        }
+        if (p.x < -10) p.x = width + 10;
+        if (p.x > width + 10) p.x = -10;
+
+        const currentAlpha = Math.max(0.08, p.alpha * (0.65 + 0.35 * Math.sin(p.pulse)));
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.isGold
+          ? `rgba(240, 211, 162, ${currentAlpha})`
+          : `rgba(232, 149, 168, ${currentAlpha})`;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = p.isGold ? 'rgba(240, 211, 162, 0.7)' : 'rgba(232, 149, 168, 0.7)';
+        ctx.fill();
+      }
+      ctx.shadowBlur = 0;
+
+      // Dibujar partículas de explosión floral
+      for (let i = burstParticles.length - 1; i >= 0; i--) {
+        const b = burstParticles[i];
+        b.x += b.vx;
+        b.y += b.vy;
+        b.vy += b.gravity;
+        b.rotation += b.vRot;
+        b.alpha -= 0.011;
+
+        if (b.alpha <= 0) {
+          burstParticles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = b.alpha;
+        ctx.translate(b.x, b.y);
+        ctx.rotate(b.rotation);
+        ctx.font = `${b.size}px serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(b.symbol, 0, 0);
+        ctx.restore();
+      }
+
+      requestAnimationFrame(animateCanvas);
+    }
+
+    // =========================================================================
+    // 2. MELODÍA ROMÁNTICA SUAVE CON TONE.JS (Estilo arpegio acústico cálido)
+    // =========================================================================
+    let isMusicPlaying = false;
+    let musicLoop = null;
+    let synth = null;
+
+    async function initRomanticMusic() {
+      try {
+        if (typeof Tone === 'undefined') return;
+        await Tone.start();
+
+        if (!synth) {
+          const reverb = new Tone.Reverb({ decay: 4.5, wet: 0.45 }).toDestination();
+          const filter = new Tone.Filter(1400, 'lowpass').connect(reverb);
+
+          synth = new Tone.PolySynth(Tone.Synth, {
+            oscillator: { type: 'triangle' },
+            envelope: {
+              attack: 0.06,
+              decay: 1.6,
+              sustain: 0.15,
+              release: 2.8
+            },
+            volume: -14
+          }).connect(filter);
+
+          // Progresión cálida de balada en Re Mayor (D - Bm - G - A)
+          const notes = [
+            'D4', 'A4', 'D5', 'F#5', 'A4', 'D5',
+            'B3', 'F#4', 'B4', 'D5', 'F#4', 'B4',
+            'G3', 'D4', 'G4', 'B4', 'D4', 'G4',
+            'A3', 'E4', 'A4', 'C#5', 'E4', 'A4'
+          ];
+
+          let step = 0;
+          Tone.Transport.bpm.value = 68;
+          musicLoop = new Tone.Loop((time) => {
+            const note = notes[step % notes.length];
+            synth.triggerAttackRelease(note, '2n', time);
+            step++;
+          }, '4n');
+        }
+
+        Tone.Transport.start();
+        musicLoop.start(0);
+        isMusicPlaying = true;
+        updateMusicUI();
+      } catch (err) {
+        // Si el navegador bloquea el audio, la experiencia visual continúa sin fallos
+        console.warn('Audio omitido:', err);
+      }
+    }
+
+    function toggleMusic() {
+      try {
+        if (!synth) {
+          initRomanticMusic();
+          return;
+        }
+        if (isMusicPlaying) {
+          Tone.Transport.pause();
+          isMusicPlaying = false;
+        } else {
+          Tone.Transport.start();
+          isMusicPlaying = true;
+        }
+        updateMusicUI();
+      } catch (err) {
+        console.warn(err);
+      }
+    }
+
+    function updateMusicUI() {
+      const icon = document.getElementById('musicIcon');
+      const label = document.getElementById('musicLabel');
+      if (isMusicPlaying) {
+        icon.textContent = '🎶';
+        label.textContent = 'Sonando';
+      } else {
+        icon.textContent = '🔇';
+        label.textContent = 'Pausada';
+      }
+    }
+
+    // =========================================================================
+    // 3. INTERACCIONES DE LA CARTA, TARJETAS Y PASE DE CITA
+    // =========================================================================
+    function showToast(message) {
+      const toast = document.getElementById('toastBox');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      toast.classList.add('opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 2600);
+    }
+
+    function openLetter() {
+      const intro = document.getElementById('introScreen');
+      const main = document.getElementById('mainContent');
+      const musicBtn = document.getElementById('musicToggleBtn');
+      const rose = document.getElementById('bloomingRose');
+
+      initRomanticMusic();
+      triggerFlowerBurst(width / 2, height / 2, 34);
+
+      intro.classList.add('opacity-0', 'pointer-events-none', 'scale-105');
+
+      setTimeout(() => {
+        intro.classList.add('hidden');
+        main.classList.remove('hidden');
+        musicBtn.classList.remove('hidden');
+        musicBtn.classList.add('inline-flex');
+
+        requestAnimationFrame(() => {
+          main.classList.remove('opacity-0');
+          rose.classList.add('rose-bloomed');
+          setupScrollReveal();
+        });
+      }, 650);
+    }
+
+    // Observador para animar cada tarjeta al bajar
+    function setupScrollReveal() {
+      const sections = document.querySelectorAll('.reveal-section');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      sections.forEach((sec) => observer.observe(sec));
+    }
+
+    // Tarjetas de "Mi Libreta"
+    document.querySelectorAll('.memory-card').forEach((card) => {
+      card.addEventListener('click', (e) => {
+        const fullText = card.querySelector('.note-full');
+        const isHidden = fullText.classList.contains('hidden');
+        if (isHidden) {
+          fullText.classList.remove('hidden');
+          card.classList.add('border-champagne-300/45', 'bg-velvet-800/80');
+          triggerFlowerBurst(e.clientX || width / 2, e.clientY || height / 2, 8);
+        } else {
+          fullText.classList.add('hidden');
+          card.classList.remove('border-champagne-300/45', 'bg-velvet-800/80');
+        }
+      });
+    });
+
+    // Selección de Café y Flores para el Boleto VIP
+    let selectedCoffee = '';
+    let selectedFlower = '';
+
+    function getReplyMessage() {
+      const coffeePart = selectedCoffee || 'como a mí me gusta';
+      const flowerPart = selectedFlower || 'flores bonitas';
+      return `David, acabo de ver mi carta 🥺🌹✨ Me encantó muchísimo. Para tu libreta: mi café va ${coffeePart} y mis flores favoritas son ${flowerPart}. ¡Ya quiero que nos veamos!`;
+    }
+
+    function updateDateTicket() {
+      const ticket = document.getElementById('dateTicket');
+      const ticketCoffee = document.getElementById('ticketCoffee');
+      const ticketFlower = document.getElementById('ticketFlower');
+      const whatsappBtn = document.getElementById('whatsappReplyBtn');
+
+      if (selectedCoffee || selectedFlower) {
+        ticket.classList.remove('hidden');
+        ticketCoffee.textContent = selectedCoffee ? selectedCoffee : 'Por elegir ☕';
+        ticketFlower.textContent = selectedFlower ? selectedFlower : 'Por elegir 🌹';
+
+        const encoded = encodeURIComponent(getReplyMessage());
+        whatsappBtn.href = `https://wa.me/?text=${encoded}`;
+      }
+    }
+
+    document.querySelectorAll('.coffee-btn').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        document.querySelectorAll('.coffee-btn').forEach((b) => {
+          b.classList.remove('bg-rosegold-500/30', 'border-champagne-300', 'text-white');
+        });
+        btn.classList.add('bg-rosegold-500/30', 'border-champagne-300', 'text-white');
+        selectedCoffee = btn.dataset.value;
+        updateDateTicket();
+        triggerFlowerBurst(e.clientX || width / 2, e.clientY || height / 2, 10);
+      });
+    });
+
+    document.querySelectorAll('.flower-btn').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        document.querySelectorAll('.flower-btn').forEach((b) => {
+          b.classList.remove('bg-rosegold-500/30', 'border-champagne-300', 'text-white');
+        });
+        btn.classList.add('bg-rosegold-500/30', 'border-champagne-300', 'text-white');
+        selectedFlower = btn.dataset.value;
+        updateDateTicket();
+        triggerFlowerBurst(e.clientX || width / 2, e.clientY || height / 2, 12);
+      });
+    });
+
+    // Copiar respuesta al portapapeles usando execCommand (compatible con iFrames y móviles)
+    document.getElementById('copyReplyBtn').addEventListener('click', () => {
+      const text = getReplyMessage();
+      const tempTextarea = document.createElement('textarea');
+      tempTextarea.value = text;
+      tempTextarea.style.position = 'fixed';
+      tempTextarea.style.opacity = '0';
+      document.body.appendChild(tempTextarea);
+      tempTextarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Respuesta copiada para WhatsApp 💌');
+      } catch (err) {
+        showToast('Listo para enviárselo a David ✨');
+      }
+      document.body.removeChild(tempTextarea);
+    });
+
+    // Botón de ramo de flores adelantado
+    let bouquetClicks = 0;
+    const sweetMessages = [
+      '🌹 Primer ramo enviado… pero las de verdad te las guardo para cuando nos veamos.',
+      '💐✨ Dos ramos ya. Que nunca te falten motivos para sonreír, Flor.',
+      '🌷🌹 Tres ramos… te dije que soy romántico hasta empalagoso jaja.',
+      '💐❤️ ¡Ramo infinito desbloqueado! Qué ganas tengo de verte pronto.'
+    ];
+
+    document.getElementById('bloomBurstBtn').addEventListener('click', (e) => {
+      const rect = e.target.getBoundingClientRect();
+      triggerFlowerBurst(rect.left + rect.width / 2, rect.top, 28);
+      const msgEl = document.getElementById('flowerCounterMsg');
+      msgEl.textContent = sweetMessages[Math.min(bouquetClicks, sweetMessages.length - 1)];
+      bouquetClicks++;
+    });
+
+    // Eventos principales
+    document.getElementById('openEnvelopeBtn').addEventListener('click', openLetter);
+    document.getElementById('openTextBtn').addEventListener('click', openLetter);
+    document.getElementById('musicToggleBtn').addEventListener('click', toggleMusic);
+
+    // Inicialización al cargar la ventana
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      createAmbientParticles();
+    });
+
+    window.onload = function () {
+      resizeCanvas();
+      createAmbientParticles();
+      animateCanvas();
+    };
+  </script>
+</body>
+</html>
